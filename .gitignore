@@ -1,0 +1,20 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+runtime/
+capture-*.json
+coverage/
+dist/
+.DS_Store
+apps/windows-host/target/
+
+# Public CA downloaded from Riot documentation; never allow private-key PEMs.
+!apps/windows-host/certs/riotgames.pem
+
+# Supabase CLI machine-local cache.
+supabase/.temp/

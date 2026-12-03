@@ -1,0 +1,112 @@
+name: League Jarvis CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.x
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - run: npm run test:all
+      - run: npm run replay
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: isolated-ci-only
+          POSTGRES_DB: league_jarvis_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d league_jarvis_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.x
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run test:db
+        env:
+          LJ_TEST_DATABASE_URL: postgresql://postgres:isolated-ci-only@127.0.0.1:5432/league_jarvis_test
+
+  native:
+    name: Native host (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.x
+          package-manager-cache: false
+      - run: rustup toolchain install 1.98.1 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.98.1 fmt --manifest-path apps/windows-host/Cargo.toml --check
+      - run: cargo +1.98.1 clippy --manifest-path apps/windows-host/Cargo.toml --locked --all-targets -- -D warnings
+      - run: cargo +1.98.1 test --manifest-path apps/windows-host/Cargo.toml --locked
+      - run: cargo +1.98.1 build --manifest-path apps/windows-host/Cargo.toml --locked --release
+      - if: runner.os != 'Windows'
+        run: node scripts/check-native-parity.mjs apps/windows-host/target/release/league-jarvis-host
+      - if: runner.os == 'Windows'
+        run: node scripts/check-native-parity.mjs apps/windows-host/target/release/league-jarvis-host.exe
+      - if: runner.os != 'Windows'
+        run: node scripts/check-native-coach.mjs apps/windows-host/target/release/league-jarvis-host
+      - if: runner.os == 'Windows'
+        run: node scripts/check-native-coach.mjs apps/windows-host/target/release/league-jarvis-host.exe
+      - if: runner.os != 'Windows'
+        run: node scripts/check-account-coach.mjs apps/windows-host/target/release/league-jarvis-host
+      - if: runner.os == 'Windows'
+        run: node scripts/check-account-coach.mjs apps/windows-host/target/release/league-jarvis-host.exe
+      - if: runner.os != 'Windows'
+        run: node scripts/check-desktop-login.mjs apps/windows-host/target/release/league-jarvis-host
+      - if: runner.os == 'Windows'
+        run: node scripts/check-desktop-login.mjs apps/windows-host/target/release/league-jarvis-host.exe
+      - if: runner.os == 'Windows'
+        name: Windows measurement wrapper smoke test
+        shell: pwsh
+        run: |
+          $hostBinary = (Resolve-Path 'apps/windows-host/target/release/league-jarvis-host.exe').Path
+          $fixture = (Resolve-Path 'fixtures/synthetic-session.json').Path
+          $output = & ./scripts/Measure-WindowsSession.ps1 -HostPath $hostBinary -Replay $fixture
+          if ($LASTEXITCODE -ne 0) { throw 'measurement wrapper failed' }
+          $report = $output | ConvertFrom-Json
+          if ($report.diagnostic.status -ne 'completed' -or $report.diagnostic.receivedFrames -ne 4) { throw 'invalid diagnostic result' }
+          if ($report.diagnostic.speak -ne $false -or $report.diagnostic.cloudUpload -ne $false) { throw 'delivery boundary violated' }
+      - if: runner.os == 'Windows'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: league-jarvis-windows-research-host
+          path: |
+            apps/windows-host/target/release/league-jarvis-host.exe
+            apps/windows-host/README.md
+          if-no-files-found: error
+          retention-days: 3

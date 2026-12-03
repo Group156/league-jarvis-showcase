@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "kind": "live-client-observations",
+  "synthetic": true,
+  "sessionId": "synthetic-session",
+  "patch": "0.0",
+  "frames": [
+    {
+      "capturedAtMs": 1000000,
+      "data": {
+        "gameData": {
+          "gameTime": 300
+        },
+        "activePlayer": {
+          "summonerName": "Synthetic Player",
+          "riotId": "Synthetic Player#TEST",
+          "currentGold": 850,
+          "championStats": {
+            "currentHealth": 800,
+            "maxHealth": 1000
+          }
+        },
+        "allPlayers": [
+          {
+            "summonerName": "Synthetic Player",
+            "riotId": "Synthetic Player#TEST",
+            "championName": "Ahri",
+            "team": "ORDER",
+            "level": 5,
+            "isDead": false,
+            "respawnTimer": 0,
+            "scores": {
+              "kills": 0,
+              "deaths": 0,
+              "assists": 0,
+              "creepScore": 30
+            }
+          },
+          {
+            "summonerName": "Synthetic Opponent",
+            "riotId": "Synthetic Opponent#TEST",
+            "championName": "Annie",
+            "team": "CHAOS",
+            "level": 5,
+            "isDead": false,
+            "respawnTimer": 0,
+            "scores": {
+              "kills": 0,
+              "deaths": 0,
+              "assists": 0,
+              "creepScore": 30
+            }
+          }
+        ],
+        "events": {
+          "Events": [
+            {
+              "EventID": 0,
+              "EventName": "GameStart",
+              "EventTime": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "capturedAtMs": 1001000,
+      "data": {
+        "gameData": {
+          "gameTime": 301
+        },
+        "activePlayer": {
+          "summonerName": "Synthetic Player",
+          "riotId": "Synthetic Player#TEST",
+          "currentGold": 850,
+          "championStats": {
+            "currentHealth": 800,
+            "maxHealth": 1000
+          }
+        },
+        "allPlayers": [
+          {
+            "summonerName": "Synthetic Player",
+            "riotId": "Synthetic Player#TEST",
+            "championName": "Ahri",
+            "team": "ORDER",
+            "level": 6,
+            "isDead": false,
+            "respawnTimer": 0,
+            "scores": {
+              "kills": 0,
+              "deaths": 0,
+              "assists": 0,
+              "creepScore": 30
+            }
+          },
+          {
+            "summonerName": "Synthetic Opponent",
+            "riotId": "Synthetic Opponent#TEST",
+            "championName": "Annie",
+            "team": "CHAOS",
+            "level": 5,
+            "isDead": false,
+            "respawnTimer": 0,
+            "scores": {
+              "kills": 0,
+              "deaths": 0,
+              "assists": 0,
+              "creepScore": 30
+            }
+          }
+        ],
+        "events": {
+          "Events": [
+            {
+              "EventID": 0,
+              "EventName": "GameStart",
+              "EventTime": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "capturedAtMs": 1002000,
+      "data": {
+        "gameData": {
+          "gameTime": 302
+        },
+        "activePlayer": {
+          "summonerName": "Synthetic Player",
+          "riotId": "Synthetic Player#TEST",
+          "currentGold": 850,
+          "championStats": {
+            "currentHealth": 800,
+            "maxHealth": 1000
+          }
+        },
+        "allPlayers": [
+          {
+            "summonerName": "Synthetic Player",
+            "riotId": "Synthetic Player#TEST",
+            "championName": "Ahri",
+            "team": "ORDER",
+            "level": 6,
+            "isDead": false,
+            "respawnTimer": 0,
+            "scores": {
+              "kills": 1,
+              "deaths": 0,
+              "assists": 0,
+              "creepScore": 30
+            }
+          },
+          {
+            "summonerName": "Synthetic Opponent",
+            "riotId": "Synthetic Opponent#TEST",
+            "championName": "Annie",
+            "team": "CHAOS",
+            "level": 5,
+            "isDead": true,
+            "respawnTimer": 20,
+            "scores": {
+              "kills": 0,
+              "deaths": 1,
+              "assists": 0,
+              "creepScore": 30
+            }
+          }
+        ],
+        "events": {
+          "Events": [
+            {
+              "EventID": 0,
+              "EventName": "GameStart",
+              "EventTime": 0
+            },
+            {
+              "EventID": 1,
+              "EventName": "ChampionKill",
+              "EventTime": 302,
+              "KillerName": "Synthetic Player",
+              "VictimName": "Synthetic Opponent"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "capturedAtMs": 1006000,
+      "data": {
+        "gameData": {
+          "gameTime": 306
+        },
+        "activePlayer": {
+          "summonerName": "Synthetic Player",
+          "riotId": "Synthetic Player#TEST",
+          "currentGold": 850,
+          "championStats": {
+            "currentHealth": 800,
+            "maxHealth": 1000
+          }
+        },
+        "allPlayers": [
+          {
+            "summonerName": "Synthetic Player",
+            "riotId": "Synthetic Player#TEST",
+            "championName": "Ahri",
+            "team": "ORDER",
+            "level": 6,
+            "isDead": false,
+            "respawnTimer": 0,
+            "scores": {
+              "kills": 1,
+              "deaths": 0,
+              "assists": 0,
+              "creepScore": 30
+            }
+          },
+          {
+            "summonerName": "Synthetic Opponent",
+            "riotId": "Synthetic Opponent#TEST",
+            "championName": "Annie",
+            "team": "CHAOS",
+            "level": 5,
+            "isDead": true,
+            "respawnTimer": 20,
+            "scores": {
+              "kills": 0,
+              "deaths": 1,
+              "assists": 0,
+              "creepScore": 30
+            }
+          }
+        ],
+        "events": {
+          "Events": [
+            {
+              "EventID": 0,
+              "EventName": "GameStart",
+              "EventTime": 0
+            },
+            {
+              "EventID": 1,
+              "EventName": "ChampionKill",
+              "EventTime": 302,
+              "KillerName": "Synthetic Player",
+              "VictimName": "Synthetic Opponent"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
